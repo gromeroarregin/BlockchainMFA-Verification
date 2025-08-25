@@ -1,0 +1,29 @@
+<div class="section" *ngIf="(this.logged)">
+  <header>
+    <h1>Welcome</h1>
+  </header>
+
+  <main>
+    <section class="profile-card">
+      <h2>Verificación</h2>
+      <p><strong>Dirección Primaria:</strong> {{ pubkey }}</p>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+    </section>
+  </main>
+</div>
+
+<div class="section" *ngIf="!(this.logged)">
+  <header>
+    <h1>Verificando MFA para: {{ pubkey }}</h1>
+    <form [formGroup]="formData" (ngSubmit)="onSubmit()">
+      <div>
+        <label for="smAddress">Dirección de Smart Contract</label>
+        <input id="smAddress" type="text" formControlName="smAddress">
+      </div>
+      
+      <button class="button" type="submit">Buscar</button>
+    </form>
+      
+
+  </header>
+</div>

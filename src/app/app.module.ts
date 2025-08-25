@@ -2,19 +2,20 @@ import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { AppComponent } from './app.component';
+import { ReactiveFormsModule } from '@angular/forms'
 
 import { KeycloakService, KeycloakAngularModule } from 'keycloak-angular';
 
 import { TopBarComponent } from './top-bar/top-bar.component';
-import { ProfileComponent } from './profile/profile.component';
+import { VerificationComponent } from './verification/verification.component';
 
 function initializeKeycloak(keycloak: KeycloakService) {
   return () =>
     keycloak.init({
       config: {
         url: 'https://one-keycloak-main.onrender.com',
-        realm: 'Guille',
-        clientId: 'BlockchainMFA-front'
+        realm: 'BlockchainMFA',
+        clientId: 'BlockchainMFA-Verification'
       },
       initOptions: {
         //onLoad: 'check-sso',
@@ -29,14 +30,15 @@ function initializeKeycloak(keycloak: KeycloakService) {
   declarations: [
     AppComponent,
     TopBarComponent,
-    ProfileComponent,
+    VerificationComponent,
   ],
   imports: [
     KeycloakAngularModule,
     BrowserModule,
     RouterModule.forRoot([
-      { path: '', component: ProfileComponent},
-    ])
+      { path: '', component: VerificationComponent},
+    ]),
+    ReactiveFormsModule
   ],
   providers: [{
     provide: APP_INITIALIZER,
