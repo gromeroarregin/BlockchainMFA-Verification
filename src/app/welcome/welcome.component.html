@@ -1,0 +1,7 @@
+<div class="section" *ngIf="!(this.logged)">
+  <header>
+    <h1>Bienvenido, por favor verifique la dirección adicional a utilizar</h1>
+    <h2>Alias utilizado: {{ alias }}</h2>
+    <button [disabled]="false" class="button fancy-button" (click)="login()">Verificar</button>
+  </header>
+</div>

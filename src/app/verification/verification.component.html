@@ -1,20 +1,6 @@
 <div class="section" *ngIf="(this.logged)">
   <header>
-    <h1>Welcome</h1>
-  </header>
-
-  <main>
-    <section class="profile-card">
-      <h2>Verificación</h2>
-      <p><strong>Dirección Primaria:</strong> {{ pubkey }}</p>
-      <p><strong>Email:</strong> {{ user.email }}</p>
-    </section>
-  </main>
-</div>
-
-<div class="section" *ngIf="!(this.logged)">
-  <header>
-    <h1>Verificando MFA para: {{ pubkey }}</h1>
+    <h1>Verificando MFA</h1>
     <form [formGroup]="formData" (ngSubmit)="onSubmit()">
       <div>
         <label for="smAddress">Dirección de Smart Contract</label>
@@ -23,7 +9,17 @@
       
       <button class="button" type="submit">Buscar</button>
     </form>
-      
-
   </header>
+
+  <main>
+    <section class="profile-card">
+      <h2>Verificación</h2>
+      <p><strong>Alias: {{ alias }}</strong></p>
+      <p><strong>Dirección Primaria: {{ main }}</strong></p>
+      <p><strong>Dirección Adicional: {{ readUser('username') }}</strong></p>
+      <button class="button fancy-button" (click)="sendStatus('OK')">Send OK</button>
+      <button class="button fancy-button" (click)="sendStatus('VERIFYING')">send VERIFYING</button>
+      <button class="button fancy-button" (click)="sendStatus('EXPIRED')">send EXPIRED</button>
+    </section>
+  </main>
 </div>

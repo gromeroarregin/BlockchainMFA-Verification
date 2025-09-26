@@ -2,6 +2,9 @@
   <h1>Verificación MFA</h1>
 </div>
 
+<div *ngIf="(logged)">
+  <button class="button fancy-button" (click)="logout()">Log out</button>
+</div>
 <!-- 
 <div>
   <button class="button fancy-button" 
