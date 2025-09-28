@@ -42,6 +42,15 @@ ng serve
 Utilizar un browser para acceder a la página de despliegue, por defecto http://localhost:4201
 
 
+## Dependencies
+
+* Node.js: 22.18.0 
+* Angular: 19.2.0
+* Keycloak-Angular: 19.0.0
+* Keycloak-js: 26.2.0
+* NGX-cookie-service: 19.1.2
+
+
 ## Contributing
 
 
