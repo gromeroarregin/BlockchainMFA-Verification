@@ -12,6 +12,8 @@ import { KeycloakService, KeycloakAngularModule } from 'keycloak-angular';
 import { TopBarComponent } from './top-bar/top-bar.component';
 import { VerificationComponent } from './verification/verification.component';
 import { WelcomeComponent } from './welcome/welcome.component';
+import { ExpiredComponent } from './expired/expired.component';
+import { SuccessComponent } from './success/success.component';
 
 function initializeKeycloak(keycloak: KeycloakService) {
   return () =>
@@ -36,14 +38,18 @@ function initializeKeycloak(keycloak: KeycloakService) {
     TopBarComponent,
     VerificationComponent,
     WelcomeComponent,
+    ExpiredComponent,
+    SuccessComponent,
   ],
   imports: [
     KeycloakAngularModule,
     HttpClientModule,
     BrowserModule,
     RouterModule.forRoot([
-      { path: '', component: WelcomeComponent},
-      { path: 'verification', component: VerificationComponent }
+      { path: '', component: WelcomeComponent },
+      { path: 'verification', component: VerificationComponent },
+      { path: 'expired', component: ExpiredComponent },
+      { path: 'success', component: SuccessComponent }
     ]),
     ReactiveFormsModule
   ],

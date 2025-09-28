@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { KeyService } from '../key.service';
 import { FormBuilder } from '@angular/forms';
 import { CookieService } from 'ngx-cookie-service';
 import { ExpressService } from '../express.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-verification',
@@ -11,7 +12,7 @@ import { ExpressService } from '../express.service';
   styleUrl: './verification.component.css'
 })
 
-export class VerificationComponent implements OnInit{
+export class VerificationComponent implements OnInit, OnDestroy{
   logged: any = false;
   user: any;
   alias: any = 'loading';
@@ -21,7 +22,9 @@ export class VerificationComponent implements OnInit{
 
   
   
-  constructor(public keycloakService: KeyService, private formBuilder: FormBuilder, private cookie: CookieService, private express: ExpressService){
+  constructor(public keycloakService: KeyService, private formBuilder: FormBuilder, private cookie: CookieService,
+    private express: ExpressService, private router: Router){
+
     this.formData = this.formBuilder.group({
     smAddress: ''
     })
@@ -34,13 +37,12 @@ export class VerificationComponent implements OnInit{
     this.express.getStatus(this.alias).then(res => {
       if (res == 'WAIT'){
         this.express.getMain(this.alias).then(data => {
-          console.log(data);
           this.main = data;
         })
       }
       else{
         console.log('Estado de login invalido', res);
-        //TODO Expired
+        this.router.navigate(['/expired']);
       }
     })
     
@@ -49,11 +51,56 @@ export class VerificationComponent implements OnInit{
   
   async onSubmit(){
     let address = this.formData.value.smAddress
-		console.log(address)
-		this.formData.reset();
-		//Interaccion PUT Express
+		console.log('Direccion: ', address)
+    this.express.getStatus(this.alias).then(res => {
+      if (res == 'VERIFYING'){
+        this.express.putSec(this.alias, this.readUser('username'), address).then((code) => {
+          switch (code){
+            case 200:{
+              console.log("Verification Successful", code);
+              this.router.navigate(['success']);
+            }
+            break;
 
+            case 403:{
+              console.log("Additional account mismatch", code);
+              window.alert("Additional account mismatch");
+            }
+            break;
+
+            case 404:{
+              console.log("Contract Not Found", code);
+              window.alert("El contrato o el deployer no existen");
+            }
+            break;
+
+            case 500:{
+              console.log("Express Error", code);
+              window.alert("Express Error");
+            }
+            break;
+
+            default:{
+              console.log("Error en verificacion: ", code);
+            }
+          }
+        })
+      }
+      else{
+        console.log("Attempt expired during verification");
+        this.router.navigate(['expired']);
+      }
+    });
 	}
+
+  ngOnDestroy(): void {
+    this.deleteCookie();
+    if (this.logged){
+      this.logged = false;
+      this.keycloakService.logout();
+    }
+    this.formData.reset();
+  }
 
   async readProfile(){
 	  return this.keycloakService.getProfile();
@@ -78,6 +125,13 @@ export class VerificationComponent implements OnInit{
       this.alias = this.cookie.get('alias');
     else
       console.error('No existe cookie de alias');
+  }
+
+  deleteCookie(){
+    if (this.cookie.check('alias')){
+      this.alias = '';
+      this.cookie.delete('alias');
+    }
   }
 
   //Testing Methods

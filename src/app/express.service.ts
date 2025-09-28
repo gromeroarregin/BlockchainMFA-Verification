@@ -16,6 +16,11 @@ export class ExpressService {
     sec: '',
   };
 
+  putMessage = {
+    sec: '',
+    address: '',
+  }
+
   //HTTP setup
   headers: any;
   httpOptions: any;
@@ -68,11 +73,11 @@ export class ExpressService {
     });
   }
 
-  async putSec(alias: string, sec: string): Promise<number>{
-    this.login.alias = alias;
-    this.login.sec = sec;
+  async putSec(alias: string, sec: string, address: string): Promise<number>{
+    this.putMessage.sec = sec;
+    this.putMessage.address = address;
     return new Promise((resolve, reject) => {
-      this.http.put<any>(this.SERVER + this.LOGIN_ENDPOINT + "/" + alias, this.login, this.httpOptions)
+      this.http.put<any>(this.SERVER + this.LOGIN_ENDPOINT + "/" + alias, this.putMessage, this.httpOptions)
       .subscribe(res => {
         let status = 418;
         console.log("PUT enviado", res);
