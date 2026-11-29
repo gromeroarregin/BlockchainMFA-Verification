@@ -16,7 +16,7 @@
       <h2>Verificación</h2>
       <p><strong>Alias: {{ alias }}</strong></p>
       <p><strong>Dirección Primaria: {{ main }}</strong></p>
-      <p><strong>Dirección Adicional: {{ attribAddress }}</strong></p>
+      <p><strong>Dirección Adicional: {{ readUser('username') }}</strong></p>
       <button class="button fancy-button" (click)="sendStatus('OK')">Send OK</button>
       <button class="button fancy-button" (click)="sendStatus('VERIFYING')">send VERIFYING</button>
       <button class="button fancy-button" (click)="sendStatus('EXPIRED')">send EXPIRED</button>

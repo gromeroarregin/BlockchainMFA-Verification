@@ -21,7 +21,7 @@
       "prefix": "app",
       "architect": {
         "build": {
-          "builder": "@ngx-env/builder:application",
+          "builder": "@angular-devkit/build-angular:application",
           "options": {
             "outputPath": "dist/blockchain-mfa-front",
             "index": "src/index.html",
@@ -72,10 +72,10 @@
           "defaultConfiguration": "production"
         },
         "serve": {
-          "options": {
-            "port": 4201
-          },
-          "builder": "@ngx-env/builder:dev-server",
+		  "options": {
+			  "port": 4201
+		  },
+          "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
               "buildTarget": "BlockchainMFA-front:build:production"
@@ -87,11 +87,10 @@
           "defaultConfiguration": "development"
         },
         "extract-i18n": {
-          "builder": "@ngx-env/builder:extract-i18n",
-          "options": {}
+          "builder": "@angular-devkit/build-angular:extract-i18n"
         },
         "test": {
-          "builder": "@ngx-env/builder:karma",
+          "builder": "@angular-devkit/build-angular:karma",
           "options": {
             "polyfills": [
               "zone.js",
@@ -107,8 +106,7 @@
             "styles": [
               "src/styles.css"
             ],
-            "scripts": [],
-            "builderMode": "browser"
+            "scripts": []
           }
         }
       }

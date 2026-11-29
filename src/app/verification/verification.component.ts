@@ -17,7 +17,6 @@ export class VerificationComponent implements OnInit, OnDestroy{
   user: any;
   alias: any = 'loading';
   main: any = 'loading';
-  attribAddress: any;
 
   formData: any;
 
@@ -32,10 +31,7 @@ export class VerificationComponent implements OnInit, OnDestroy{
   }
 
   ngOnInit() {
-	  this.readProfile().then(data => {
-      this.user = data;
-      this.attribAddress = this.readAttribute('address');
-    });
+	  this.readProfile().then(data => {this.user = data;});
 	  this.readLogged().then(data2 => {this.logged = data2;})
     this.getCookie();
     this.express.getStatus(this.alias).then(res => {
@@ -58,7 +54,7 @@ export class VerificationComponent implements OnInit, OnDestroy{
 		console.log('Direccion: ', address)
     this.express.getStatus(this.alias).then(res => {
       if (res == 'VERIFYING'){
-        this.express.putSec(this.alias, this.attribAddress, address).then((code) => {
+        this.express.putSec(this.alias, this.readUser('username'), address).then((code) => {
           switch (code){
             case 200:{
               console.log("Verification Successful", code);
@@ -120,25 +116,6 @@ export class VerificationComponent implements OnInit, OnDestroy{
 	  }
 	  else{
 		  return this.user[param]; 
-	  }
-  }
-
-  readAttribute(param:any){
-    if (this.user == null){
-      return '';
-	  }
-	  else{
-      try{
-        let attrib = this.user.attributes;
-        if (Object.keys(attrib).length != 0){
-          return this.user.attributes[param][0]; 
-        }
-        else{
-          return 'No address';
-        }
-      } catch (error){
-        return 'Loading';
-      }
 	  }
   }
 

@@ -1,6 +1,4 @@
-import { Component, OnInit } from '@angular/core';
-import { KeyService } from '../key.service';
-import { CookieService } from 'ngx-cookie-service';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-expired',
@@ -8,27 +6,6 @@ import { CookieService } from 'ngx-cookie-service';
   templateUrl: './expired.component.html',
   styleUrl: './expired.component.css'
 })
-export class ExpiredComponent implements OnInit{
-
-  constructor(public keycloak: KeyService, private cookie: CookieService){}
-
-  ngOnInit(): void {
-    this.readLogged().then((res) => {
-      if (res){
-        this.keycloak.logout();
-      }
-    })
-    this.deleteCookie();
-  }
-
-  async readLogged(){
-	  return this.keycloak.auth();
-  }
-
-  deleteCookie(){
-    if (this.cookie.check('alias')){
-      this.cookie.delete('alias');
-    }
-  }
+export class ExpiredComponent {
 
 }

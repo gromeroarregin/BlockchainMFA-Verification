@@ -3,7 +3,6 @@ import { KeyService } from '../key.service';
 import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
 import { ActivatedRoute } from '@angular/router';
-import { ExpressService } from '../express.service';
 
 @Component({
   selector: 'app-welcome',
@@ -15,9 +14,7 @@ export class WelcomeComponent implements OnInit{
   logged: any;
   alias: any = 'loading';
 
-  constructor(public keycloakService: KeyService, private router: Router, private cookie: CookieService, private route: ActivatedRoute,
-    private express: ExpressService
-  ){}
+  constructor(public keycloakService: KeyService, private router: Router, private cookie: CookieService, private route: ActivatedRoute){}
   
   ngOnInit(): void {
     this.readLogged().then(data => {
@@ -32,15 +29,6 @@ export class WelcomeComponent implements OnInit{
     this.getParams().then(data => {
       this.alias = data;
       this.setCookie();
-      this.express.getStatus(this.alias).then(res => {
-      console.log('Evaluando estado de login');
-      if (res != 'WAIT'){
-        console.log('Estado de login invalido', res);
-        this.router.navigate(['/expired']);
-        }
-      else
-        console.log('Todo OK!');
-      })
     })
   }
 
